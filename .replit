@@ -1,0 +1,39 @@
+modules = ["nodejs-24"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[[ports]]
+localPort = 8080
+externalPort = 8080
+
+[[ports]]
+localPort = 8081
+externalPort = 80
+
+[[ports]]
+localPort = 25860
+externalPort = 3000
+
+[userenv]
+
+[userenv.shared]
+GEMINI_API_KEY = "AIzaSyCdP283MvKllOhXif8pZWXIW8sT1TK2C0k"
+RESEND_API_KEY = "re_9MqivhFQ_JvRxa9VGV1TP67sNAVc3SBgX"
+QUOTE_EMAIL_TO = "sprintfast2xx@gmail.com"
